@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDjestic · Detection Workspace</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Cobalt-Blue Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-logo" title="MEDjestic Smart Medical Waste OS">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+            <circle cx="20" cy="10" r="2"/>
+          </svg>
+        </div>
+
+        <div class="sidebar-avatar" title="Attending Facility Operator">AF</div>
+
+        <button class="nav-btn" id="navOverviewBtn" type="button" title="Batch Stream Summary">
+          <span class="nav-dot"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </button>
+
+        <button class="nav-btn active" id="navScannerBtn" type="button" title="AI Waste Detection">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+            <rect x="7" y="7" width="10" height="10" rx="1.5"/>
+          </svg>
+        </button>
+
+        <button class="nav-btn" id="navRegistryBtn" type="button" title="Full Specimen Registry">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button class="nav-btn" id="sidebarPdfBtn" type="button" title="Download PDF Report">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="M12 18v-6"/>
+            <path d="m9 15 3 3 3-3"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <h1>Detection</h1>
+          <div class="topbar-subtitle">Smart Medical Waste OS / Workspace</div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="date-chip" id="timestampChip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span id="timestampText">2026-12-03 • 14:21:26</span>
+          </div>
+
+          <button class="btn btn-primary" id="downloadPdfTopBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download PDF
+          </button>
+
+          <button class="btn" id="exportCsvBtn" type="button">Export CSV</button>
+          <button class="btn" id="openJsonModalBtn" type="button">Load JSON</button>
+
+          <button class="icon-chip" id="notifBellBtn" type="button" title="Critical &amp; Traced Alerts">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+            <span class="notif-badge" id="notifBadge">28</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Grid -->
+      <main class="workspace">
+        <div class="two-col-grid">
+          <!-- LEFT COLUMN: Scanner + WHO Stream Distribution -->
+          <div class="col-stack">
+            <!-- AI Waste Scanner & Object Tracer -->
+            <section class="card card-pad" id="scannerSection">
+              <div class="card-head">
+                <div>
+                  <div class="card-title-row">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2">
+                      <circle cx="12" cy="12" r="9"/>
+                      <circle cx="12" cy="12" r="3"/>
+                      <line x1="12" y1="1" x2="12" y2="5"/>
+                      <line x1="12" y1="19" x2="12" y2="23"/>
+                    </svg>
+                    <h2 class="card-title">AI Waste Scanner &amp; Object Tracer</h2>
+                  </div>
+                  <p class="card-sub">Multi-Spectral Object Tracing &amp; WHO Biohazard Stream Mapping</p>
+                </div>
+                <span class="pill pill-neutral" id="runtimePill">GPU Runtime</span>
+              </div>
+
+              <div class="scanner-toolbar">
+                <div class="segmented" role="group" aria-label="Scanner View Mode">
+                  <button class="seg-btn active" type="button" data-view-mode="traced">AI Traced</button>
+                  <button class="seg-btn" type="button" data-view-mode="interactive">Interactive</button>
+                  <button class="seg-btn" type="button" data-view-mode="original">Original</button>
+                </div>
+
+                <div class="zoom-group">
+                  <button class="zoom-btn" id="zoomOutBtn" type="button" title="Zoom Out">−</button>
+                  <span id="zoomLabel">1x</span>
+                  <button class="zoom-btn" id="zoomInBtn" type="button" title="Zoom In">+</button>
+                </div>
+              </div>
+
+              <div class="scanner-subbar">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                  <label class="btn btn-primary btn-sm" for="imageUploadInput">
+                    Upload Frame Image
+                  </label>
+                  <input id="imageUploadInput" type="file" accept="image/*" hidden>
+                  <span style="font-size:11.5px;color:var(--text-muted)">Min Conf:</span>
+                  <button class="filter-pill active" type="button" data-conf-preset="0">All</button>
+                  <button class="filter-pill" type="button" data-conf-preset="30">≥30%</button>
+                  <button class="filter-pill" type="button" data-conf-preset="50">≥50%</button>
+                </div>
+              </div>
+
+              <!-- Dark Scanner Frame -->
+              <div class="scanner-frame">
+                <div class="scanner-frame-top">
+                  <span>MEDjestic Multi-Object Vision | Traced: <strong id="frameTracedTop">28 Specimen(s)</strong></span>
+                  <span style="color:#94a3b8;font-size:11px" id="frameDimText">1200×1600 px</span>
+                </div>
+
+                <div class="scanner-canvas-wrap" id="canvasWrap">
+                  <canvas id="detectionCanvas" width="1200" height="1600"></canvas>
+                  <div class="canvas-tooltip" id="canvasTooltip" hidden></div>
+                </div>
+
+                <div class="scanner-frame-bottom">
+                  <div>
+                    <div style="font-weight:700;color:#e2e8f0">⚡ <span id="frameModelText">MEDjestic-ViT-B16-v1.0.0</span></div>
+                    <div class="certainty-line">Diagnostic Certainty: <span id="frameCertaintyText">99.9%</span></div>
+                  </div>
+                  <div style="text-align:right;font-weight:700;color:#f8fafc">
+                    Traced: <span id="frameTracedBottom">28 Specimen(s)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scanner-hint">
+                <span id="canvasNoticeText">Showing 1200×1600 clinical coordinate frame (source base64 was truncated).</span>
+                <span>Click any box to inspect specimen.</span>
+              </div>
+            </section>
+
+            <!-- WHO Biohazard Stream Distribution -->
+            <section class="card card-pad" id="streamSummarySection">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">WHO Biohazard Stream Distribution</h2>
+                  <p class="card-sub" id="streamSubtitle">Aggregate batch composition across 28 traced items</p>
+                </div>
+                <button class="btn btn-soft-blue btn-sm" id="batchAuditBtn" type="button">Batch Audit</button>
+              </div>
+
+              <div class="donut-layout">
+                <div class="donut-wrap">
+                  <svg id="donutSvg" width="150" height="150" viewBox="0 0 150 150"></svg>
+                  <div class="donut-center">
+                    <div class="donut-center-num" id="donutTotalNum">28</div>
+                    <div class="donut-center-lbl">SPECIMENS</div>
+                  </div>
+                </div>
+
+                <div class="stream-list" id="streamLegendList"></div>
+              </div>
+
+              <div class="batch-metrics-row">
+                <div class="metric-tile">
+                  <div>
+                    <div class="metric-tile-label">Batch Average HSI</div>
+                    <div class="metric-tile-value" style="color:#d97706" id="batchAvgHsi">71 <span style="font-size:13px;color:var(--text-muted)">/ 100</span></div>
+                  </div>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                  </svg>
+                </div>
+
+                <div class="metric-tile">
+                  <div>
+                    <div class="metric-tile-label">Cumulative Weight</div>
+                    <div class="metric-tile-value" id="cumulativeWeight">3.36 kg</div>
+                  </div>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
+                    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                    <path d="M7 21h10"/>
+                    <path d="M12 3v18"/>
+                    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+                  </svg>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: Verified Intake + Traced List + Selected Specimen Inspector -->
+          <div class="col-stack">
+            <!-- Verified Intake Bar -->
+            <section class="card intake-bar">
+              <div class="intake-left">
+                <div class="intake-check">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="intake-status">Verified Intake • <span id="intakeAlertState">Active</span></div>
+                  <div class="intake-file" id="intakeFileLabel">sample-detection.json</div>
+                </div>
+              </div>
+
+              <div class="intake-actions">
+                <button class="btn btn-soft-green btn-sm" id="voiceAlertBtn" type="button">Voice Alert</button>
+                <button class="btn btn-soft-blue btn-sm" id="uploadNewJsonBtn" type="button">Upload New</button>
+                <button class="btn btn-primary btn-sm" id="downloadPdfQuickBtn" type="button">PDF Report</button>
+                <button class="btn btn-soft-red btn-sm" id="resetSampleQuickBtn" type="button" title="Reset to Default Sample">Reset</button>
+              </div>
+            </section>
+
+            <!-- Traced Specimens List -->
+            <section class="card card-pad">
+              <div class="card-head" style="margin-bottom:10px">
+                <h2 class="card-title" id="tracedListTitle">TRACED SPECIMENS (28)</h2>
+                <div class="filter-pills" id="streamPills"></div>
+              </div>
+
+              <div class="cycle-bar">
+                <span id="cycleStatusText">Item 1 of 28 (Press ← / → keys to cycle)</span>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-sm" id="prevSpecimenBtn" type="button">← Prev</button>
+                  <button class="btn btn-sm" id="nextSpecimenBtn" type="button">Next →</button>
+                </div>
+              </div>
+
+              <div class="specimen-scroll" id="specimenList"></div>
+            </section>
+
+            <!-- Selected Specimen Detail & 5 Tabs -->
+            <section class="card card-pad">
+              <div id="selectedHeroContainer"></div>
+
+              <div class="inspector-tabs" role="tablist">
+                <button class="tab-btn active" type="button" data-tab="overview">Overview &amp; Risk</button>
+                <button class="tab-btn" type="button" data-tab="probabilities">Probabilities</button>
+                <button class="tab-btn" type="button" data-tab="protocol">Protocol</button>
+                <button class="tab-btn" type="button" data-tab="ppe">Safety &amp; PPE</button>
+                <button class="tab-btn" type="button" data-tab="material">Material</button>
+              </div>
+
+              <div id="tabPanelContent"></div>
+
+              <div class="footer-cta-row">
+                <button class="btn btn-primary btn-full" id="logAuditBtn" type="button">
+                  ✓ Log Entry to Hospital Audit Registry
+                </button>
+                <button class="btn btn-soft-blue" id="downloadPdfFooterBtn" type="button">
+                  Download PDF
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Bottom Full Registry Table -->
+        <section class="card card-pad" id="registrySection">
+          <div class="table-toolbar">
+            <div>
+              <h2 class="card-title">Complete Traced Specimens Registry <span style="font-weight:500;color:var(--text-muted)" id="tableCount"></span></h2>
+              <p class="card-sub">Click any row to highlight bounding box and inspect compliance telemetry</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <input class="search-input" type="search" id="searchInput" placeholder="Search label, stream, bin...">
+              <button class="btn btn-sm" id="exportJsonBtn" type="button">Export JSON</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-sort="id">Track</th>
+                  <th data-sort="label">Specimen</th>
+                  <th data-sort="category">Stream Category</th>
+                  <th data-sort="colorBin">WHO Receptacle</th>
+                  <th data-sort="confidence">Certainty</th>
+                  <th data-sort="riskLevel">Risk Tier</th>
+                  <th data-sort="hazardIndex">HSI</th>
+                  <th data-sort="carbonFootprintKg">CO₂e</th>
+                </tr>
+              </thead>
+              <tbody id="detectionsTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Load & Validate JSON Modal -->
+  <div class="modal-backdrop" id="jsonModal" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Load &amp; Validate Detection JSON</h2>
+          <p class="card-sub">Validate against MEDjestic MedicalWasteDetectionReport schema</p>
+        </div>
+        <button class="btn btn-sm" id="closeModalBtn" type="button">Close</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <span style="font-size:12.5px;color:var(--text-secondary)">Paste JSON or upload a <code>.json</code> file:</span>
+        <input type="file" id="jsonFileInput" accept=".json,application/json">
+      </div>
+      <textarea id="jsonInput" placeholder="Paste full detection JSON here..."></textarea>
+      <div id="validationStatus" hidden></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn" id="resetSampleBtn" type="button">Reset Default Sample</button>
+        <button class="btn btn-primary" id="applyJsonBtn" type="button">Validate &amp; Load</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" hidden></div>
+
+  <!-- Dedicated Print / PDF View (Rendered strictly during Print/Save-as-PDF) -->
+  <section class="pdf-print-view" id="pdfPrintView" aria-hidden="true"></section>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/validator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
